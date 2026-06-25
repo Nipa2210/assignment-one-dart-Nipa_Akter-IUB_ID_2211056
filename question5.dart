@@ -19,11 +19,12 @@
 mixin Payable {
   double calculateSalary(double baseSalary, double bonus) {
     // TODO: Calculate total salary (base + bonus)
-    return 0;
+    return baseSalary + bonus;
   }
 
   void processPayment(double amount) {
     // TODO: Process payment and print "Payment processed: <amount>"
+    print("Payment processed: $amount");
   }
 }
 
@@ -32,7 +33,8 @@ mixin Payable {
 mixin Reportable {
   String generateReport(String employeeName, String department) {
     // TODO: Generate and return report string: "Report: Monthly report for <name> in <department> department"
-    return '';
+    print("Report: Monthly report for $employeeName in $department department");
+    return 'Report: Monthly report for $employeeName in $department department';
   }
 }
 
@@ -52,6 +54,7 @@ abstract class Employee {
 
   void displayInfo() {
     // TODO: Display employee information
+    print('Employee: $name (ID: $id, Department: $department)');
   }
 }
 
@@ -67,18 +70,23 @@ class Manager extends Employee with Payable, Reportable {
   @override
   String getJobTitle() {
     // TODO: Return manager job title
-    return '';
+    return 'Manager';
   }
 
   @override
   double getBaseSalary() {
     // TODO: Return manager base salary
-    return 0;
+   return 8000.0;
   }
 
   @override
   void displayInfo() {
     // TODO: Override to show manager-specific info as shown in expected output
+    print('Manager: $name (ID: $id, Department: $department, Team Size: $teamSize)');
+  }
+  
+  void getGeneratedReport(String name, String department) {
+    generateReport(name, department);
   }
 }
 
@@ -93,18 +101,19 @@ class Developer extends Employee with Payable {
   @override
   String getJobTitle() {
     // TODO: Return developer job title
-    return '';
+    return 'Senior Developer';
   }
 
   @override
   double getBaseSalary() {
     // TODO: Return developer base salary
-    return 0;
+    return 6000.0;
   }
 
   @override
   void displayInfo() {
     // TODO: Override to show developer-specific info as shown in expected output
+    print('Developer: $name (ID: $id, Department: $department, Programming Language: $programmingLanguage)');
   }
 }
 
@@ -116,10 +125,23 @@ void main() {
   //    - Display all employee information
 
   // TODO: Create one Manager and one Developer with the details shown in expected output
+  Manager manager = Manager('John Smith', 'M001', 'IT', 5);
+  Developer developer = Developer('Alice Johnson', 'D001', 'IT', 'Dart');
 
   // TODO: Demonstrate salary calculation and payment processing for both
+  double manageSalary = manager.calculateSalary(manager.getBaseSalary(), 1000);
+  manager.processPayment(manageSalary);
+  double devSalary = developer.calculateSalary(developer.getBaseSalary(), 500);
+  developer.processPayment(devSalary);
 
   // TODO: Generate and print report for the Manager
+  manager.getGeneratedReport(manager.name, manager.department);
 
   // TODO: Display information for both employees
+  manager.displayInfo();
+  print('Job Title: ${manager.getJobTitle()}');
+  print('Base Salary: ${manager.getBaseSalary()}');
+  developer.displayInfo();
+  print('Job Title: ${developer.getJobTitle()}');
+  print('Base Salary: ${developer.getBaseSalary()}');
 }
